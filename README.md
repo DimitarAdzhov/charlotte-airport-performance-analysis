@@ -2,23 +2,15 @@
 
 **Power BI · Power Query · DAX · 390,853 domestic flight records · 136 connected airports**
 
-
-
 Charlotte Douglas International Airport is one of the busiest aviation hubs in the United States. Living in Charlotte, I was interested in understanding how reliably the airport operates and whether certain airlines, routes or times of day experience consistently greater disruption.
-
 
 
 I started this project by analyzing a single month of flight data. As I explored the results, it became clear that one month would provide a limited picture of airport performance, particularly given the potential influence of seasonal travel patterns and weather.
 
 
-
 I expanded the analysis to cover the entire 2025 calendar year, combining 12 monthly datasets from the U.S. Bureau of Transportation Statistics into an interactive five-page Power BI report.
 
-
-
 The main objective was to understand where operational performance deteriorates, identify the factors associated with delays and explore where targeted improvements could have the greatest impact.
-
-
 
 Where should an operations team start if it wants fewer flights to arrive late at Charlotte Douglas International Airport (CLT)?
 
@@ -51,6 +43,9 @@ Each section follows one page of the Power BI report. The full-year figures use 
 
 **Page 1 · Airport Performance Overview**
 
+## Airport Performance Overview
+![Airport Performance Overview](images/01_airport_overview.png)
+
 The carrier charts pair delay totals with punctuality, average lateness and directional cancellation rates. They answer two different management questions.
 
 * **Where is the largest volume of disruption?** American Airlines (AA) accounted for 60.33% of scheduled records and 59.18% of all arrival delay minutes. Its large total is broadly consistent with the size of its schedule.
@@ -73,6 +68,10 @@ Late aircraft and carrier delays together accounted for **80.29% of attributed m
 
 **Page 2 · Monthly Performance \& Disruption Trends**
 
+## Monthly Performance & Disruption Trends
+
+![Monthly Performance](images/02_monthly_performance.png)
+
 The monthly volume, OTP, cancellation and delay charts reveal two distinct problems. January had the highest risk of a flight being cancelled. In June, flights that reached Charlotte were especially likely to arrive late.
 
 |Month|Finding|Operational question|
@@ -87,6 +86,10 @@ January alone accounted for **22.50% of annual cancellations**, yet its arrival 
 ### 3\. How does reliability change during the day?
 
 **Page 3 · Operational Patterns \& Route Analysis**
+
+## Operational Patterns & Route Analysis
+
+![Operational Patterns](images/03_operational_patterns.png)
 
 The hourly charts compare scheduled activity with punctuality and taxi times. The time-band comparison adjusts late-aircraft minutes for the number of eligible arrivals, so a busy period can be compared with a quieter one.
 
@@ -117,6 +120,10 @@ Average taxi-out was **21.10 minutes** and taxi-in was **13.17 minutes**. These 
 
 **Page 4 · Business Impact \& Improvement Opportunities**
 
+## Business Impact & Improvement Opportunities
+
+![Scenario Analysis](images/04_scenario_analysis.png)
+
 The target slicer applies a common arrival OTP threshold to each origin. Routes already meeting the target retain their actual performance. For each remaining route, the model multiplies its shortfall by its eligible arrival count. A modest improvement on a busy route can therefore outweigh a larger percentage gap on a small route.
 
 **At an illustrative 85% target**, 116 origins fell below the threshold. The five largest opportunities were as follows.
@@ -144,6 +151,10 @@ The scenario holds schedules, cancellations, diversions and eligible flight coun
 ### 5\. How dependent is the network on a small group of carriers?
 
 **Page 5 · Network Structure \& Airline Dependency**
+
+## Network Structure & Airline Dependency
+
+![Network Analysis](images/05_network_analysis.png)
 
 The carrier-share, connection and schedule charts show how activity is distributed across **10 reporting carriers and 136 connected airports**. Here a connection means the airport at the opposite end of a CLT flight, with both directions combined.
 
@@ -212,4 +223,11 @@ A practical first pilot would focus on DFW and BNA evenings. Before changing sch
 1. Open `Flights2025.pbix` in Power BI Desktop. The imported data supports exploration without refreshing the source files.
 2. Clear selections for the annual baseline. On Page 3, compare routes ranked by delay hours with the opportunity ranking on Page 4.
 3. Set the Page 4 arrival OTP target to **85%** to reproduce the scenario above. Change the target to see how route priorities and network results respond.
+
+## Project Resources
+
+- [View the complete dashboard PDF](documentation/dashboard_report.pdf)
+- [Download the Power BI project](dashboard/CLT_Flight_Performance_2025.pbix)
+- [Explore the DAX measures](dax/measures.md)
+- [View data sources](data/data_sources.md)
 
